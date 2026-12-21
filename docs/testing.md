@@ -59,3 +59,12 @@ npm --prefix gui run test:workspaces -- tests/repl.spec.ts
 Failure traces and screenshots are written to `gui/test-results/`. Test counts
 and skip reasons distinguish offline coverage from tests actually run on a
 device.
+
+## Device harness
+
+The controlled Android and iOS fixture apps and their runner live in
+[`tests/harness`](../tests/harness/README.md). Build these apps when a test needs
+repeatable hook inputs or a control channel. For general device coverage, use an
+existing prebuilt APK or IPA pinned to a release and SHA-256 checksum. The
+`test:unity` and `test:unity:android` scripts already use pinned Decantra release
+assets, so the harness contains no Unity build.

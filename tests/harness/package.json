@@ -1,0 +1,21 @@
+{
+  "name": "igf-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "type": "tsc --noEmit",
+    "harness": "node runner/src/main.ts",
+    "build:android": "node scripts/gradle.ts :app:assembleDebug",
+    "build:ios": "xcodebuild -project apps/ios/IGFHarness.xcodeproj -scheme IGFHarness -configuration Debug -sdk iphonesimulator -derivedDataPath build/DerivedData build"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.8.3",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.12.0",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.9.3"
+  }
+}

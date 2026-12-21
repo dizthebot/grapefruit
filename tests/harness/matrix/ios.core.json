@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "ios.rpc.info-checksec-classdump",
+      "platform": "ios",
+      "kind": "rpc",
+      "title": "Read iOS app info, checksec and runtime classes",
+      "requires": ["rpc:info.basics", "rpc:checksec.main", "rpc:classdump.list"],
+      "appTrigger": { "id": "ios_rpc_inventory" }
+    },
+    {
+      "id": "ios.rpc.fs-keychain-userdefaults-cookies",
+      "platform": "ios",
+      "kind": "rpc",
+      "title": "Exercise iOS filesystem, Keychain, UserDefaults and cookies",
+      "requires": ["rpc:fs.roots", "rpc:keychain.list", "rpc:userdefaults.enumerate", "rpc:cookies.list"],
+      "appTrigger": { "id": "ios_prepare_storage" },
+      "igfCall": { "namespace": "fs", "method": "roots", "args": [] }
+    },
+    {
+      "id": "ios.rpc.ui-webview-jsc-assets",
+      "platform": "ios",
+      "kind": "rpc",
+      "title": "Exercise UI, WebView, JSC and asset catalog RPC",
+      "requires": ["rpc:ui.dump", "rpc:webview.listWK", "rpc:jsc.list", "rpc:assetcatalog.open"],
+      "appTrigger": { "id": "ios_ui_web_jsc" }
+    },
+    {
+      "id": "ios.hook.objc-native",
+      "platform": "ios",
+      "kind": "hook",
+      "title": "Capture ObjC swizzle and native hook events",
+      "requires": ["rpc:objc.swizzle", "rpc:native.hook", "app:objc", "app:native"],
+      "igfCalls": [
+        { "namespace": "objc", "method": "swizzle", "args": ["HarnessObjC", "- instanceEcho:"] },
+        { "namespace": "native", "method": "hook", "args": [null, "igf_harness_add", { "args": ["int", "int"], "returns": "int" }] }
+      ],
+      "appTrigger": { "id": "ios_objc_native" },
+      "expectedEvents": [{ "name": "hook", "min": 2 }],
+      "expectedHistory": [{ "path": "/api/hooks/{device}/{identifier}", "min": 2 }]
+    },
+    {
+      "id": "ios.hook.url",
+      "platform": "ios",
+      "kind": "hook",
+      "title": "Capture URLSession, NSURLConnection and WebSocket traffic",
+      "requires": ["rpc:pins.start", "app:http"],
+      "igfCall": { "namespace": "pins", "method": "start", "args": ["nsurl"] },
+      "appTrigger": { "id": "ios_http" },
+      "expectedEvents": [{ "name": "nsurl", "min": 2, "timeoutMs": 20000 }],
+      "expectedHistory": [{ "path": "/api/history/nsurl/{device}/{identifier}", "min": 1 }]
+    },
+    {
+      "id": "ios.hook.crypto",
+      "platform": "ios",
+      "kind": "hook",
+      "title": "Capture Security and CommonCrypto hooks",
+      "requires": ["rpc:pins.start", "app:crypto"],
+      "igfCall": { "namespace": "pins", "method": "start", "args": ["crypto"] },
+      "appTrigger": { "id": "ios_crypto" },
+      "expectedEvents": [{ "name": "crypto", "min": 1 }],
+      "expectedHistory": [{ "path": "/api/history/crypto/{device}/{identifier}", "min": 1 }]
+    },
+    {
+      "id": "ios.hook.fileops-sqlite-pasteboard",
+      "platform": "ios",
+      "kind": "hook",
+      "title": "Capture file operation, SQLite and pasteboard hooks",
+      "requires": ["rpc:pins.start", "app:fileops", "app:sqlite", "app:pasteboard"],
+      "igfCalls": [
+        { "namespace": "pins", "method": "start", "args": ["fileops"] },
+        { "namespace": "pins", "method": "start", "args": ["sqlite"] },
+        { "namespace": "pins", "method": "start", "args": ["pasteboard"] }
+      ],
+      "appTrigger": { "id": "ios_storage_hooks" },
+      "expectedEvents": [{ "name": "hook", "min": 3 }],
+      "expectedHistory": [{ "path": "/api/hooks/{device}/{identifier}", "min": 3 }]
+    },
+    {
+      "id": "ios.hook.deviceid-biometric",
+      "platform": "ios",
+      "kind": "hook",
+      "title": "Capture device ID and biometric hooks",
+      "requires": ["rpc:pins.start", "app:deviceid", "app:biometric"],
+      "igfCalls": [
+        { "namespace": "pins", "method": "start", "args": ["deviceid"] },
+        { "namespace": "pins", "method": "start", "args": ["biometric"] }
+      ],
+      "appTrigger": { "id": "ios_device_biometric" },
+      "expectedEvents": [{ "name": "hook", "min": 2 }]
+    },
+    {
+      "id": "ios.hook.privacy",
+      "platform": "ios",
+      "kind": "hook",
+      "title": "Capture iOS privacy API use",
+      "requires": ["rpc:pins.start", "app:privacy"],
+      "igfCall": { "namespace": "pins", "method": "start", "args": ["privacy"] },
+      "appTrigger": { "id": "ios_privacy" },
+      "expectedEvents": [{ "name": "privacy", "min": 1 }],
+      "expectedHistory": [{ "path": "/api/history/privacy/{device}/{identifier}", "min": 1 }]
+    },
+    {
+      "id": "ios.hook.xpc-lifecycle",
+      "platform": "ios",
+      "kind": "hook",
+      "title": "Capture XPC and lifecycle activity",
+      "requires": ["rpc:pins.start", "app:xpc"],
+      "igfCall": { "namespace": "pins", "method": "start", "args": ["xpc"] },
+      "appTrigger": { "id": "ios_xpc_lifecycle" },
+      "expectedEvents": [{ "name": "xpc", "min": 1 }]
+    },
+    {
+      "id": "ios.persistence.pins",
+      "platform": "ios",
+      "kind": "persistence",
+      "title": "Snapshot iOS built-in, ObjC and native pins",
+      "requires": ["rpc:pins.snapshot", "rpc:pins.list"],
+      "igfCall": { "namespace": "pins", "method": "snapshot", "args": [] }
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "android.rpc.app-info",
+      "platform": "android",
+      "kind": "rpc",
+      "title": "Read Android application metadata",
+      "requires": ["rpc:app.info"],
+      "igfCall": { "namespace": "app", "method": "info", "args": [] }
+    },
+    {
+      "id": "android.rpc.device-info",
+      "platform": "android",
+      "kind": "rpc",
+      "title": "Read Android device metadata",
+      "requires": ["rpc:device.info"],
+      "igfCall": { "namespace": "device", "method": "info", "args": [] }
+    },
+    {
+      "id": "android.rpc.manifest-classes-resources",
+      "platform": "android",
+      "kind": "rpc",
+      "title": "Exercise manifest, class, resource, APK, lsof, thread and symbol RPC",
+      "requires": ["rpc:manifest.xml", "rpc:classes.list", "rpc:resources.list", "rpc:apk.list", "rpc:lsof.fds", "rpc:threads.list", "rpc:symbol.modules"],
+      "appTrigger": { "id": "android_rpc_inventory" }
+    },
+    {
+      "id": "android.rpc.fs-sqlite-transport",
+      "platform": "android",
+      "kind": "transport",
+      "title": "Exercise filesystem, SQLite and transport fixtures",
+      "requires": ["rpc:fs.roots", "rpc:sqlite.tables", "rpc:fs.preview"],
+      "appTrigger": { "id": "android_prepare_files" },
+      "igfCall": { "namespace": "fs", "method": "roots", "args": [] }
+    },
+    {
+      "id": "android.hook.sharedpref",
+      "platform": "android",
+      "kind": "hook",
+      "title": "Capture SharedPreferences reads and writes",
+      "requires": ["rpc:pins.start", "app:sharedpref"],
+      "igfCall": { "namespace": "pins", "method": "start", "args": ["sharedpref"] },
+      "appTrigger": { "id": "android_sharedpref" },
+      "expectedEvents": [{ "name": "hook", "where": { "category": "sharedpref" }, "min": 1 }],
+      "expectedHistory": [{ "path": "/api/hooks/{device}/{identifier}?category=sharedpref", "min": 1 }]
+    },
+    {
+      "id": "android.hook.clipboard-intent-broadcast-pending",
+      "platform": "android",
+      "kind": "hook",
+      "title": "Capture clipboard, intent, broadcast and pending intent hooks",
+      "requires": ["rpc:pins.start", "app:clipboard", "app:intent"],
+      "igfCalls": [
+        { "namespace": "pins", "method": "start", "args": ["clipboard"] },
+        { "namespace": "pins", "method": "start", "args": ["intent"] },
+        { "namespace": "pins", "method": "start", "args": ["broadcast"] },
+        { "namespace": "pins", "method": "start", "args": ["pendingintent"] }
+      ],
+      "appTrigger": { "id": "android_ipc_hooks" },
+      "expectedEvents": [{ "name": "hook", "min": 4 }],
+      "expectedHistory": [{ "path": "/api/hooks/{device}/{identifier}", "min": 4 }]
+    },
+    {
+      "id": "android.hook.classloader-webview-ssl",
+      "platform": "android",
+      "kind": "hook",
+      "title": "Capture classloader, WebView and TLS pinning hook traffic",
+      "requires": ["rpc:pins.start", "app:webview", "app:dynamic-dex", "app:tls"],
+      "igfCalls": [
+        { "namespace": "pins", "method": "start", "args": ["classloader"] },
+        { "namespace": "pins", "method": "start", "args": ["webview"] },
+        { "namespace": "pins", "method": "start", "args": ["sslpinning"] }
+      ],
+      "appTrigger": { "id": "android_runtime_hooks" },
+      "expectedEvents": [{ "name": "hook", "min": 3 }],
+      "expectedHistory": [{ "path": "/api/hooks/{device}/{identifier}", "min": 3 }]
+    },
+    {
+      "id": "android.hook.crypto",
+      "platform": "android",
+      "kind": "hook",
+      "title": "Capture Android crypto hooks",
+      "requires": ["rpc:pins.start", "app:crypto"],
+      "igfCall": { "namespace": "pins", "method": "start", "args": ["crypto"] },
+      "appTrigger": { "id": "android_crypto" },
+      "expectedEvents": [{ "name": "crypto", "min": 1 }],
+      "expectedHistory": [{ "path": "/api/history/crypto/{device}/{identifier}", "min": 1 }]
+    },
+    {
+      "id": "android.hook.http",
+      "platform": "android",
+      "kind": "hook",
+      "title": "Capture OkHttp, HttpURLConnection, Volley and WebSocket traffic",
+      "requires": ["rpc:pins.start", "app:http"],
+      "igfCall": { "namespace": "pins", "method": "start", "args": ["http"] },
+      "appTrigger": { "id": "android_http" },
+      "expectedEvents": [{ "name": "droidHttp", "min": 3, "timeoutMs": 20000 }],
+      "expectedHistory": [{ "path": "/api/history/http/{device}/{identifier}", "min": 1 }]
+    },
+    {
+      "id": "android.hook.jni-native",
+      "platform": "android",
+      "kind": "hook",
+      "title": "Capture JNI and native hook traffic",
+      "requires": ["rpc:pins.start", "app:native"],
+      "igfCall": { "namespace": "pins", "method": "start", "args": ["jni"] },
+      "appTrigger": { "id": "android_native" },
+      "expectedEvents": [{ "name": "jni", "min": 1 }],
+      "expectedHistory": [{ "path": "/api/history/jni/{device}/{identifier}", "min": 1 }]
+    },
+    {
+      "id": "android.hook.privacy",
+      "platform": "android",
+      "kind": "hook",
+      "title": "Capture Android privacy API use",
+      "requires": ["rpc:pins.start", "app:privacy"],
+      "igfCall": { "namespace": "pins", "method": "start", "args": ["privacy"] },
+      "appTrigger": { "id": "android_privacy" },
+      "expectedEvents": [{ "name": "privacy", "min": 1 }],
+      "expectedHistory": [{ "path": "/api/history/privacy/{device}/{identifier}", "min": 1 }]
+    },
+    {
+      "id": "android.persistence.pins",
+      "platform": "android",
+      "kind": "persistence",
+      "title": "Snapshot built-in and user hook pins",
+      "requires": ["rpc:pins.snapshot", "rpc:pins.list"],
+      "igfCall": { "namespace": "pins", "method": "snapshot", "args": [] }
+    }
+  ]
+}

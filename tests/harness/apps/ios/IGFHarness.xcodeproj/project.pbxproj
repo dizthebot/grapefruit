@@ -1,0 +1,330 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1;
+  classes = {
+  };
+  objectVersion = 56;
+  objects = {
+
+/* Begin PBXBuildFile section */
+    100000000000000000000001 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000001 /* main.swift */; };
+    100000000000000000000002 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000002 /* AppDelegate.swift */; };
+    100000000000000000000003 /* HarnessViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000003 /* HarnessViewController.swift */; };
+    100000000000000000000004 /* ControlClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000004 /* ControlClient.swift */; };
+    100000000000000000000005 /* CaseRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000005 /* CaseRegistry.swift */; };
+    100000000000000000000006 /* JSContextHolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000006 /* JSContextHolder.swift */; };
+    100000000000000000000007 /* TriggerCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000007 /* TriggerCases.swift */; };
+    100000000000000000000008 /* HarnessObjC.m in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000B /* HarnessObjC.m */; };
+    100000000000000000000009 /* HarnessNative.m in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000D /* HarnessNative.m */; };
+    10000000000000000000000A /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000101 /* UIKit.framework */; };
+    10000000000000000000000B /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000102 /* WebKit.framework */; };
+    10000000000000000000000C /* JavaScriptCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000103 /* JavaScriptCore.framework */; };
+    10000000000000000000000D /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000104 /* Security.framework */; };
+    10000000000000000000000E /* LocalAuthentication.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000105 /* LocalAuthentication.framework */; };
+    10000000000000000000000F /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000106 /* CoreLocation.framework */; };
+    100000000000000000000010 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000107 /* AVFoundation.framework */; };
+    100000000000000000000011 /* Photos.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000108 /* Photos.framework */; };
+    100000000000000000000012 /* CoreBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000109 /* CoreBluetooth.framework */; };
+    100000000000000000000013 /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 20000000000000000000010A /* HealthKit.framework */; };
+    100000000000000000000014 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 20000000000000000000010B /* libsqlite3.tbd */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+    200000000000000000000001 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+    200000000000000000000002 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+    200000000000000000000003 /* HarnessViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HarnessViewController.swift; sourceTree = "<group>"; };
+    200000000000000000000004 /* ControlClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlClient.swift; sourceTree = "<group>"; };
+    200000000000000000000005 /* CaseRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseRegistry.swift; sourceTree = "<group>"; };
+    200000000000000000000006 /* JSContextHolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSContextHolder.swift; sourceTree = "<group>"; };
+    200000000000000000000007 /* TriggerCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerCases.swift; sourceTree = "<group>"; };
+    200000000000000000000008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+    200000000000000000000009 /* IGFHarness.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = IGFHarness.entitlements; sourceTree = "<group>"; };
+    20000000000000000000000A /* HarnessObjC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HarnessObjC.h; sourceTree = "<group>"; };
+    20000000000000000000000B /* HarnessObjC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HarnessObjC.m; sourceTree = "<group>"; };
+    20000000000000000000000C /* HarnessNative.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HarnessNative.h; sourceTree = "<group>"; };
+    20000000000000000000000D /* HarnessNative.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HarnessNative.m; sourceTree = "<group>"; };
+    20000000000000000000000E /* IGFHarness-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IGFHarness-Bridging-Header.h"; sourceTree = "<group>"; };
+    200000000000000000000020 /* IGFHarness.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IGFHarness.app; sourceTree = BUILT_PRODUCTS_DIR; };
+    200000000000000000000101 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+    200000000000000000000102 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+    200000000000000000000103 /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+    200000000000000000000104 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+    200000000000000000000105 /* LocalAuthentication.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = LocalAuthentication.framework; path = System/Library/Frameworks/LocalAuthentication.framework; sourceTree = SDKROOT; };
+    200000000000000000000106 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
+    200000000000000000000107 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+    200000000000000000000108 /* Photos.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Photos.framework; path = System/Library/Frameworks/Photos.framework; sourceTree = SDKROOT; };
+    200000000000000000000109 /* CoreBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreBluetooth.framework; path = System/Library/Frameworks/CoreBluetooth.framework; sourceTree = SDKROOT; };
+    20000000000000000000010A /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
+    20000000000000000000010B /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+    300000000000000000000001 /* Frameworks */ = {
+      isa = PBXFrameworksBuildPhase;
+      buildActionMask = 2147483647;
+      files = (
+        10000000000000000000000A /* UIKit.framework in Frameworks */,
+        10000000000000000000000B /* WebKit.framework in Frameworks */,
+        10000000000000000000000C /* JavaScriptCore.framework in Frameworks */,
+        10000000000000000000000D /* Security.framework in Frameworks */,
+        10000000000000000000000E /* LocalAuthentication.framework in Frameworks */,
+        10000000000000000000000F /* CoreLocation.framework in Frameworks */,
+        100000000000000000000010 /* AVFoundation.framework in Frameworks */,
+        100000000000000000000011 /* Photos.framework in Frameworks */,
+        100000000000000000000012 /* CoreBluetooth.framework in Frameworks */,
+        100000000000000000000013 /* HealthKit.framework in Frameworks */,
+        100000000000000000000014 /* libsqlite3.tbd in Frameworks */,
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+    400000000000000000000001 = {
+      isa = PBXGroup;
+      children = (
+        400000000000000000000002 /* IGFHarness */,
+        400000000000000000000003 /* Frameworks */,
+        400000000000000000000004 /* Products */,
+      );
+      sourceTree = "<group>";
+    };
+    400000000000000000000002 /* IGFHarness */ = {
+      isa = PBXGroup;
+      children = (
+        200000000000000000000001 /* main.swift */,
+        200000000000000000000002 /* AppDelegate.swift */,
+        200000000000000000000003 /* HarnessViewController.swift */,
+        200000000000000000000004 /* ControlClient.swift */,
+        200000000000000000000005 /* CaseRegistry.swift */,
+        200000000000000000000006 /* JSContextHolder.swift */,
+        200000000000000000000007 /* TriggerCases.swift */,
+        20000000000000000000000A /* HarnessObjC.h */,
+        20000000000000000000000B /* HarnessObjC.m */,
+        20000000000000000000000C /* HarnessNative.h */,
+        20000000000000000000000D /* HarnessNative.m */,
+        20000000000000000000000E /* IGFHarness-Bridging-Header.h */,
+        200000000000000000000008 /* Info.plist */,
+        200000000000000000000009 /* IGFHarness.entitlements */,
+      );
+      path = IGFHarness;
+      sourceTree = "<group>";
+    };
+    400000000000000000000003 /* Frameworks */ = {
+      isa = PBXGroup;
+      children = (
+        200000000000000000000101 /* UIKit.framework */,
+        200000000000000000000102 /* WebKit.framework */,
+        200000000000000000000103 /* JavaScriptCore.framework */,
+        200000000000000000000104 /* Security.framework */,
+        200000000000000000000105 /* LocalAuthentication.framework */,
+        200000000000000000000106 /* CoreLocation.framework */,
+        200000000000000000000107 /* AVFoundation.framework */,
+        200000000000000000000108 /* Photos.framework */,
+        200000000000000000000109 /* CoreBluetooth.framework */,
+        20000000000000000000010A /* HealthKit.framework */,
+        20000000000000000000010B /* libsqlite3.tbd */,
+      );
+      name = Frameworks;
+      sourceTree = "<group>";
+    };
+    400000000000000000000004 /* Products */ = {
+      isa = PBXGroup;
+      children = (
+        200000000000000000000020 /* IGFHarness.app */,
+      );
+      name = Products;
+      sourceTree = "<group>";
+    };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+    500000000000000000000001 /* IGFHarness */ = {
+      isa = PBXNativeTarget;
+      buildConfigurationList = 700000000000000000000002 /* Build configuration list for PBXNativeTarget "IGFHarness" */;
+      buildPhases = (
+        600000000000000000000001 /* Sources */,
+        300000000000000000000001 /* Frameworks */,
+        600000000000000000000002 /* Resources */,
+      );
+      buildRules = (
+      );
+      dependencies = (
+      );
+      name = IGFHarness;
+      productName = IGFHarness;
+      productReference = 200000000000000000000020 /* IGFHarness.app */;
+      productType = "com.apple.product-type.application";
+    };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+    600000000000000000000010 /* Project object */ = {
+      isa = PBXProject;
+      attributes = {
+        LastSwiftUpdateCheck = 1600;
+        LastUpgradeCheck = 1600;
+        TargetAttributes = {
+          500000000000000000000001 = {
+            CreatedOnToolsVersion = 16.0;
+          };
+        };
+      };
+      buildConfigurationList = 700000000000000000000001 /* Build configuration list for PBXProject "IGFHarness" */;
+      compatibilityVersion = "Xcode 14.0";
+      developmentRegion = en;
+      hasScannedForEncodings = 0;
+      knownRegions = (
+        en,
+        Base,
+      );
+      mainGroup = 400000000000000000000001;
+      productRefGroup = 400000000000000000000004 /* Products */;
+      projectDirPath = "";
+      projectRoot = "";
+      targets = (
+        500000000000000000000001 /* IGFHarness */,
+      );
+    };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+    600000000000000000000002 /* Resources */ = {
+      isa = PBXResourcesBuildPhase;
+      buildActionMask = 2147483647;
+      files = (
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+    600000000000000000000001 /* Sources */ = {
+      isa = PBXSourcesBuildPhase;
+      buildActionMask = 2147483647;
+      files = (
+        100000000000000000000001 /* main.swift in Sources */,
+        100000000000000000000002 /* AppDelegate.swift in Sources */,
+        100000000000000000000003 /* HarnessViewController.swift in Sources */,
+        100000000000000000000004 /* ControlClient.swift in Sources */,
+        100000000000000000000005 /* CaseRegistry.swift in Sources */,
+        100000000000000000000006 /* JSContextHolder.swift in Sources */,
+        100000000000000000000007 /* TriggerCases.swift in Sources */,
+        100000000000000000000008 /* HarnessObjC.m in Sources */,
+        100000000000000000000009 /* HarnessNative.m in Sources */,
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+    800000000000000000000001 /* Debug */ = {
+      isa = XCBuildConfiguration;
+      buildSettings = {
+        ALWAYS_SEARCH_USER_PATHS = NO;
+        CLANG_ANALYZER_NONNULL = YES;
+        CLANG_ENABLE_MODULES = YES;
+        CLANG_ENABLE_OBJC_ARC = YES;
+        CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+        COPY_PHASE_STRIP = NO;
+        DEBUG_INFORMATION_FORMAT = dwarf;
+        ENABLE_STRICT_OBJC_MSGSEND = YES;
+        ENABLE_TESTABILITY = YES;
+        GCC_C_LANGUAGE_STANDARD = gnu17;
+        GCC_DYNAMIC_NO_PIC = NO;
+        GCC_NO_COMMON_BLOCKS = YES;
+        GCC_OPTIMIZATION_LEVEL = 0;
+        IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+        MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+        SDKROOT = iphoneos;
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+      };
+      name = Debug;
+    };
+    800000000000000000000002 /* Release */ = {
+      isa = XCBuildConfiguration;
+      buildSettings = {
+        ALWAYS_SEARCH_USER_PATHS = NO;
+        CLANG_ANALYZER_NONNULL = YES;
+        CLANG_ENABLE_MODULES = YES;
+        CLANG_ENABLE_OBJC_ARC = YES;
+        CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+        COPY_PHASE_STRIP = NO;
+        DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+        ENABLE_NS_ASSERTIONS = NO;
+        ENABLE_STRICT_OBJC_MSGSEND = YES;
+        GCC_C_LANGUAGE_STANDARD = gnu17;
+        GCC_NO_COMMON_BLOCKS = YES;
+        IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+        MTL_ENABLE_DEBUG_INFO = NO;
+        SDKROOT = iphoneos;
+        SWIFT_COMPILATION_MODE = wholemodule;
+        VALIDATE_PRODUCT = YES;
+      };
+      name = Release;
+    };
+    800000000000000000000003 /* Debug */ = {
+      isa = XCBuildConfiguration;
+      buildSettings = {
+        ASSETCATALOG_COMPILER_APPICON_NAME = "";
+        CODE_SIGN_ENTITLEMENTS = IGFHarness/IGFHarness.entitlements;
+        CODE_SIGN_STYLE = Automatic;
+        CURRENT_PROJECT_VERSION = 1;
+        DEVELOPMENT_TEAM = "$(IOS_TEAM_ID)";
+        GENERATE_INFOPLIST_FILE = NO;
+        INFOPLIST_FILE = IGFHarness/Info.plist;
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+        MARKETING_VERSION = 0.1.0;
+        PRODUCT_BUNDLE_IDENTIFIER = dev.igf.harness.ios;
+        PRODUCT_NAME = IGFHarness;
+        SWIFT_OBJC_BRIDGING_HEADER = "IGFHarness/IGFHarness-Bridging-Header.h";
+        SWIFT_VERSION = 5.0;
+        TARGETED_DEVICE_FAMILY = "1,2";
+      };
+      name = Debug;
+    };
+    800000000000000000000004 /* Release */ = {
+      isa = XCBuildConfiguration;
+      buildSettings = {
+        ASSETCATALOG_COMPILER_APPICON_NAME = "";
+        CODE_SIGN_ENTITLEMENTS = IGFHarness/IGFHarness.entitlements;
+        CODE_SIGN_STYLE = Automatic;
+        CURRENT_PROJECT_VERSION = 1;
+        DEVELOPMENT_TEAM = "$(IOS_TEAM_ID)";
+        GENERATE_INFOPLIST_FILE = NO;
+        INFOPLIST_FILE = IGFHarness/Info.plist;
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+        MARKETING_VERSION = 0.1.0;
+        PRODUCT_BUNDLE_IDENTIFIER = dev.igf.harness.ios;
+        PRODUCT_NAME = IGFHarness;
+        SWIFT_OBJC_BRIDGING_HEADER = "IGFHarness/IGFHarness-Bridging-Header.h";
+        SWIFT_VERSION = 5.0;
+        TARGETED_DEVICE_FAMILY = "1,2";
+      };
+      name = Release;
+    };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+    700000000000000000000001 /* Build configuration list for PBXProject "IGFHarness" */ = {
+      isa = XCConfigurationList;
+      buildConfigurations = (
+        800000000000000000000001 /* Debug */,
+        800000000000000000000002 /* Release */,
+      );
+      defaultConfigurationIsVisible = 0;
+      defaultConfigurationName = Release;
+    };
+    700000000000000000000002 /* Build configuration list for PBXNativeTarget "IGFHarness" */ = {
+      isa = XCConfigurationList;
+      buildConfigurations = (
+        800000000000000000000003 /* Debug */,
+        800000000000000000000004 /* Release */,
+      );
+      defaultConfigurationIsVisible = 0;
+      defaultConfigurationName = Release;
+    };
+/* End XCConfigurationList section */
+  };
+  rootObject = 600000000000000000000010 /* Project object */;
+}
