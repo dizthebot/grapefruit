@@ -24,6 +24,8 @@ import com.android.volley.toolbox.Volley
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
+import okhttp3.WebSocket
 import okhttp3.WebSocketListener
 import java.io.File
 import java.net.HttpURLConnection
@@ -132,7 +134,17 @@ object TriggerCases {
                 }
                 val queue = Volley.newRequestQueue(HarnessApp.activity ?: return@Thread)
                 queue.add(StringRequest(Request.Method.GET, "$base/volley", {}, {}))
-                client.newWebSocket(okhttp3.Request.Builder().url(base.replace("http", "ws") + "/ws").build(), object : WebSocketListener() {})
+                val request = okhttp3.Request.Builder().url(base.replaceFirst("http", "ws") + "/ws").build()
+                client.newWebSocket(request, object : WebSocketListener() {
+                    override fun onOpen(webSocket: WebSocket, response: Response) {
+                        webSocket.send("igf-echo")
+                    }
+
+                    override fun onMessage(webSocket: WebSocket, text: String) {
+                        if (text == "igf-echo") webSocket.close(1000, "echo complete")
+                        else webSocket.cancel()
+                    }
+                })
             } catch (_: Throwable) {
             }
         }.start()

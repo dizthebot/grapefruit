@@ -22,7 +22,9 @@ export function startFixtureServer(port = 47392): FixtureServer {
     if (req.url !== "/ws") { socket.destroy(); return; }
     sockets.handleUpgrade(req, socket, head, (ws) => sockets.emit("connection", ws));
   });
-  sockets.on("connection", (ws) => ws.on("message", (message) => ws.send(message)));
+  sockets.on("connection", (ws) => {
+    ws.on("message", (message, binary) => ws.send(message, { binary }));
+  });
   server.listen(port, "127.0.0.1");
 
   return {

@@ -48,7 +48,15 @@
       "requires": ["rpc:pins.start", "app:http"],
       "igfCall": { "namespace": "pins", "method": "start", "args": ["nsurl"] },
       "appTrigger": { "id": "ios_http" },
-      "expectedEvents": [{ "name": "nsurl", "min": 2, "timeoutMs": 20000 }],
+      "expectedEvents": [
+        { "name": "nsurl", "where": { "event": "requestWillBeSent" }, "min": 2, "timeoutMs": 20000 },
+        { "name": "nsurl", "where": { "event": "mechanism", "mechanism": "NSURLSessionUploadTask (completionHandler)" } },
+        { "name": "nsurl", "where": { "event": "mechanism", "mechanism": "NSURLSessionDownloadTask (completionHandler)" } },
+        { "name": "nsurl", "where": { "event": "webSocketSend", "message": "igf-echo" } },
+        { "name": "nsurl", "where": { "event": "webSocketReceive", "message": "igf-echo" } },
+        { "name": "nsurl", "where": { "event": "webSocketSend", "messageType": "data", "dataLength": 4 } },
+        { "name": "nsurl", "where": { "event": "webSocketReceive", "messageType": "data", "dataLength": 4 } }
+      ],
       "expectedHistory": [{ "path": "/api/history/nsurl/{device}/{identifier}", "min": 1 }]
     },
     {

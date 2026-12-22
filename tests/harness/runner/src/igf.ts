@@ -210,6 +210,7 @@ function rowsFromHistory(data: unknown): unknown[] {
   if (Array.isArray(data)) return data;
   if (data && typeof data === "object") {
     const obj = data as Record<string, unknown>;
+    if (Array.isArray(obj.requests)) return obj.requests;
     if (Array.isArray(obj.items)) return obj.items;
     if (Array.isArray(obj.rows)) return obj.rows;
     if (Array.isArray(obj.data)) return obj.data;

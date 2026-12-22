@@ -95,7 +95,12 @@
       "requires": ["rpc:pins.start", "app:http"],
       "igfCall": { "namespace": "pins", "method": "start", "args": ["http"] },
       "appTrigger": { "id": "android_http" },
-      "expectedEvents": [{ "name": "droidHttp", "min": 3, "timeoutMs": 20000 }],
+      "expectedEvents": [
+        { "name": "droidHttp", "where": { "type": "callStart" }, "min": 3, "timeoutMs": 20000 },
+        { "name": "droidHttp", "where": { "type": "wsMessage", "direction": "send", "message": "igf-echo" } },
+        { "name": "droidHttp", "where": { "type": "wsMessage", "direction": "receive", "message": "igf-echo" } },
+        { "name": "droidHttp", "where": { "type": "wsClose", "direction": "send", "code": 1000, "reason": "echo complete" } }
+      ],
       "expectedHistory": [{ "path": "/api/history/http/{device}/{identifier}", "min": 1 }]
     },
     {

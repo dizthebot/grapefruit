@@ -62,13 +62,30 @@ enum TriggerCases {
         if let url = URL(string: "\(base)/urlsession") {
             URLSession.shared.dataTask(with: url).resume()
         }
+        if let url = URL(string: "\(base)/upload") {
+            var request = URLRequest(url: url)
+            request.httpMethod = "POST"
+            URLSession.shared.uploadTask(with: request, from: Data("igf-upload".utf8)) { _, _, _ in }.resume()
+        }
+        if let url = URL(string: "\(base)/download") {
+            URLSession.shared.downloadTask(with: url) { _, _, _ in }.resume()
+        }
         if let url = URL(string: "\(base)/nsurlconnection") {
             _ = try? NSURLConnection.sendSynchronousRequest(URLRequest(url: url), returning: nil)
         }
         if let url = URL(string: base.replacingOccurrences(of: "http", with: "ws") + "/ws") {
             let task = URLSession.shared.webSocketTask(with: url)
             task.resume()
-            task.send(.string("hello")) { _ in }
+            task.send(.string("igf-echo")) { error in
+                guard error == nil else { return task.cancel() }
+                task.receive { result in
+                    guard case .success(.string("igf-echo")) = result else { return task.cancel() }
+                    task.send(.data(Data([0, 1, 2, 255]))) { error in
+                        guard error == nil else { return task.cancel() }
+                        task.receive { _ in task.cancel(with: .normalClosure, reason: nil) }
+                    }
+                }
+            }
         }
         return ["baseUrl": base]
     }
